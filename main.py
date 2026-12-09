@@ -1,23 +1,22 @@
-"""Write one competition line to entry.txt."""
+import os
 from pathlib import Path
 
-LINE = "Sorry I am late—my shadow filed a Jira and refused to clock in until the standup summarized the summary."
+LINE = "Traffic app rerouted me through a standing ovation for ticket dn5x1-beta."
 
 
-def out_dir() -> Path:
+def late_box():
     g = Path("/output")
-    if g.is_dir():
+    if os.name != "nt" and g.is_dir():
         g.mkdir(parents=True, exist_ok=True)
         return g
-    p = Path("output")
-    p.mkdir(parents=True, exist_ok=True)
-    return p
+    d = Path("output")
+    d.mkdir(parents=True, exist_ok=True)
+    return d
 
 
-def main() -> None:
-    (out_dir() / "entry.txt").write_text(LINE.strip() + "\n", encoding="utf-8")
+def dump_excuse():
+    (late_box() / "entry.txt").write_text(LINE.strip() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
-
+    dump_excuse()
